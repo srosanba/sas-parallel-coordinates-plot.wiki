@@ -89,11 +89,11 @@ run;
 
 ![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/cars_by_datavalues.png)
 
-Note: if a variable does not have a label the tick value will default to the variable name. In the above example a `label` statement was used prior to the plot to add labels to variables that did not have labels in the source data.
+Note: In the above example a `label` statement was used prior to the macro call to add labels to variables that did not have them in the source data. This labeling step is optional. If a variable does not have a label the tick value will default to the variable name. 
 
 ## Customization
 
-The `%parallel` macro would quickly become unmanageable if we were to try to add optional parameters for every cosmetic detail a user is likely to want to adjust (line color/pattern/thickness, font family/size/weight, etc.). Rather than create an unmanageable macro, we instead leave it to the user who is unsatisfied with the cosmetics of the resulting plot to use `mprint` and `mfile` to capture the code produced by the macro and edit away on the back end.
+The `%parallel` macro would quickly become unmanageable if we were to try to add optional parameters for every cosmetic detail a user is likely to want to adjust (*line color/pattern/thickness, font family/size/weight, etc.*). Rather than create an unmanageable macro, we instead leave it to the user who is unsatisfied with the cosmetics of the resulting plot to use `mprint` and `mfile` to capture the code produced by the macro and edit away on the back end.
 
 ```
 %let path = _your_path_here_;
@@ -110,4 +110,4 @@ filename mprint clear;
 options nomprint nomfile;
 ```
 
-Surrounding your `%parallel` call with these `filename` and `options` statements will capture the resulting macro code in `mprint.sas`. Having captured the baseline code you are then free to abandon `%parallel` and edit the `mprint.sas` code until you have the cosmetics that you're after. 
+Surrounding your `%parallel` call with these `filename` and `options` statements will capture the resulting SGPLOT code in `mprint.sas`. Having captured this baseline version of the SGPLOT code you are then free to abandon `%parallel` and edit a copy of the SGPLOT code until you have the cosmetics that you're after. 
