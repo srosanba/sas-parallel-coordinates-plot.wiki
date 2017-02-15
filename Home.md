@@ -89,3 +89,4 @@ run;
 
 ![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/cars_by_datavalues.png)
 
+Note: if a variable does not have a label the tick value will default to the variable name. In the above example a `label` statement was used prior to the plot to add labels to variables that did not have labels in the source data.
