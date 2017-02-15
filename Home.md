@@ -66,3 +66,26 @@ If `axistype=percentiles` is used (the default), all variables are standardized 
 ![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_by_datavalues.png)
 
 Note: when you specify `axistype=datavalues`, the "nice" tick values are generated using the `%axisorder` macro ([link](https://github.com/RhoInc/sas-axismacro)).
+
+**Example 4**: lots of variables.
+
+```
+data cars;
+   set sashelp.cars;
+   label
+      horsepower = "Horsepower"
+      msrp = "MSRP ($)"
+      invoice = "Invoice ($)"
+      ;
+run;
+
+%parallel
+   (data=cars
+   ,var=enginesize horsepower msrp invoice weight length mpg_city mpg_highway wheelbase
+   ,by=origin
+   ,axistype=datavalues
+   );
+```
+
+![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/cars_by_datavalues.png)
+
