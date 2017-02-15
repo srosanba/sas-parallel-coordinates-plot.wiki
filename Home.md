@@ -21,3 +21,48 @@ Parameter | Description
 `by=` | Grouping variable.<br>Optional.
 `axistype=` | Type of yaxis to create.<br>Optional.<br>Valid values: `percentiles|datavalues`.
 
+## Macro Behavior
+
+The macro requires that the variables in the `var=` list are numeric. The variables are arranged from left to right with equal spacing along the `x2axis`. The variable labels are used as tick values. 
+
+If a `by=` variable is specified, a legend will be produced with color coding for each value of the `by=` variable.
+
+If `axistype=percentiles` is used (the default), all variables are standardized on a [0,1] scale. If `axistype=datavalues` is used, the macro generates "nice" tick values for all variables and overlays them on the plot. 
+
+**Example 1**: plotting without a `by=` variable.
+
+```
+%parallel
+   (data=sashelp.iris
+   ,var=sepallength sepalwidth petallength petalwidth
+   );
+```
+
+![parallel sans by](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_noby_percentiles.png)
+
+**Example 2**: plotting with yaxis values based on percentiles.
+
+```
+%parallel
+   (data=sashelp.iris
+   ,var=sepallength sepalwidth petallength petalwidth
+   ,by=species
+   );
+```
+
+![parallel percentiles](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_by_percentiles.png)
+
+**Example 3**: plotting with "nice" yaxis values for each variable.
+
+```
+%parallel
+   (data=sashelp.iris
+   ,var=sepallength sepalwidth petallength petalwidth
+   ,by=species
+   ,axistype=datavalues
+   );
+```
+
+![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_by_datavalues.png)
+
+Note: when you specify `axistype=datavalues`, the "nice" tick values are generated using the `%axisorder` macro ([link](https://github.com/RhoInc/sas-axismacro)).
