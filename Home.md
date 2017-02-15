@@ -29,7 +29,7 @@ If a `by=` variable is specified, a legend will be produced with color coding fo
 
 If `axistype=percentiles` is used (the default), all variables are standardized on a [0,1] scale. If `axistype=datavalues` is used, the macro generates "nice" tick values for all variables and overlays them on the plot. 
 
-**Example 1**: plotting without a `by=` variable.
+**Example 1**: required parameters only.
 
 ```
 %parallel
@@ -40,7 +40,7 @@ If `axistype=percentiles` is used (the default), all variables are standardized 
 
 ![parallel sans by](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_noby_percentiles.png)
 
-**Example 2**: plotting with yaxis values based on percentiles.
+**Example 2**: adding a `by=` variable.
 
 ```
 %parallel
@@ -52,7 +52,7 @@ If `axistype=percentiles` is used (the default), all variables are standardized 
 
 ![parallel percentiles](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_by_percentiles.png)
 
-**Example 3**: plotting with "nice" yaxis values for each variable.
+**Example 3**: changing to `axistype=datavalues`.
 
 ```
 %parallel
