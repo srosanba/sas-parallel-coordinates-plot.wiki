@@ -6,7 +6,7 @@ There is no built-in statement for producing a parallel coordinates plot in SAS.
 %parallel
    (data=sashelp.iris
    ,var=sepallength sepalwidth petallength petalwidth
-   ,by=species
+   ,group=species
    );
 ```
 
@@ -46,7 +46,7 @@ If `axistype=percentiles` is used (the default), all variables are standardized 
 %parallel
    (data=sashelp.iris
    ,var=sepallength sepalwidth petallength petalwidth
-   ,by=species
+   ,group=species
    );
 ```
 
@@ -58,7 +58,7 @@ If `axistype=percentiles` is used (the default), all variables are standardized 
 %parallel
    (data=sashelp.iris
    ,var=sepallength sepalwidth petallength petalwidth
-   ,by=species
+   ,grouop=species
    ,axistype=datavalues
    );
 ```
@@ -82,7 +82,7 @@ run;
 %parallel
    (data=cars
    ,var=enginesize horsepower msrp invoice weight length mpg_city mpg_highway wheelbase
-   ,by=origin
+   ,group=origin
    ,axistype=datavalues
    );
 ```
