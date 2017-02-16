@@ -29,6 +29,8 @@ If a `group=` variable is specified, a legend will be produced with color coding
 
 If `axistype=percentiles` is used (the default), all variables are standardized on a [0,1] scale. If `axistype=datavalues` is used, the macro generates "nice" tick values for all variables and overlays them on the plot. 
 
+## Examples
+
 **Example 1**: required parameters only.
 
 ```
@@ -90,6 +92,8 @@ run;
 ![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/cars_by_datavalues.png)
 
 Note: In the above example a `label` statement was used prior to the macro call to add labels to variables that did not have them in the source data. This labeling step is optional. If a variable does not have a label the tick value will default to the variable name. 
+
+Sample SAS programs are available [here](https://github.com/srosanba/sas-parallel-coordinates-plot/tree/master/examples). 
 
 ## Customization
 
