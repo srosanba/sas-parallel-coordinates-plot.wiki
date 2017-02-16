@@ -18,14 +18,14 @@ Parameter | Description
 --- | ---
 `data=` | Input dataset.<br>Required.
 `var=` | Space-separated list of variables to plot.<br>Required.
-`by=` | Grouping variable.<br>Optional.
+`group=` | Grouping variable.<br>Optional.
 `axistype=` | Type of yaxis to create.<br>Optional.<br>Valid values: `percentiles|datavalues`.
 
 ## Macro Behavior
 
 The macro requires that the variables in the `var=` list are numeric. The variables are arranged from left to right with equal spacing along the `x2axis`. The variable labels are used as tick values. 
 
-If a `by=` variable is specified, a legend will be produced with color coding for each value of the `by=` variable.
+If a `group=` variable is specified, a legend will be produced with color coding for each value of the `group=` variable.
 
 If `axistype=percentiles` is used (the default), all variables are standardized on a [0,1] scale. If `axistype=datavalues` is used, the macro generates "nice" tick values for all variables and overlays them on the plot. 
 
@@ -40,7 +40,7 @@ If `axistype=percentiles` is used (the default), all variables are standardized 
 
 ![parallel sans by](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_noby_percentiles.png)
 
-**Example 2**: adding a `by=` variable.
+**Example 2**: adding a `group=` variable.
 
 ```
 %parallel
