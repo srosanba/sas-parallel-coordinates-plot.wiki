@@ -20,6 +20,7 @@ Parameter | Description
 `var=` | Space-separated list of variables to plot.<br>Required.
 `group=` | Grouping variable.<br>Optional.
 `axistype=` | Type of yaxis to create.<br>Optional.<br>Valid values: `percentiles|datavalues`.
+`sgplotout=` | Full file path in which to save SGPLOT code.<br>E.g., `sgplotout=C:/temp/myparallel.sas`.
 
 ## Macro Behavior
 
@@ -97,21 +98,37 @@ Sample SAS programs are available [here](https://github.com/srosanba/sas-paralle
 
 ## Customization
 
-The `%parallel` macro would quickly become unmanageable if we were to try to add optional parameters for every cosmetic detail a user is likely to want to adjust (*line color/pattern/thickness, font family/size/weight, etc.*). Rather than create an unmanageable macro, we instead leave it to the user who is unsatisfied with the cosmetics of the resulting plot to use `mprint` and `mfile` to capture the code produced by the macro and edit away on the back end.
+The `%parallel` macro would quickly become unmanageable if we were to try to add optional parameters for every cosmetic detail a user is likely to want to adjust (*line color/pattern/thickness, font family/size/weight, etc.*). Rather than create an unmanageable macro, we instead leave it to the user who is unsatisfied with the cosmetics of the resulting plot to use `sgplotout=` to capture the code produced by the macro and edit away on the back end.
 
 ```
-%let path = _your_path_here_;
+*--- call the macro, but disregard the resulting image ---;
 
-filename mprint "&path/mprint.sas";
-options mprint mfile;
+ods listing gpath="_some_temp_folder_";
+ods graphics / imagename="junk";
 
 %parallel
    (data=sashelp.iris
    ,var=sepallength sepalwidth petallength petalwidth
+   ,group=species
+   ,sgplotout=C:/temp/myparallel.sas
    );
 
-filename mprint clear;
-options nomprint nomfile;
+*--- copy the code from myparallel.sas into your program and edit away ---;
+
+ods listing gpath="_permanent_folder_";
+ods graphics / imagename="treasure";
+
+/* begin copied code */
+proc sgplot ...;
+   styleattrs ...;
+   series ...;
+   text ...;
+   x2axis ...;
+   yaxis ...;
+   y2axis ...;
+   keylegend ...;
+run;
+/* end copied code */
 ```
 
-Surrounding your `%parallel` call with these `filename` and `options` statements will capture the resulting SGPLOT code in `mprint.sas`. Having captured this baseline version of the SGPLOT code you are then free to abandon `%parallel` and edit a copy of the SGPLOT code until you have the cosmetics that you're after. 
+You can comment out the `sgplotout=` parameter after the initial SGPLOT code has been copied into the program. However, the call to `%parallel` needs to be retained as this is what creates the work dataset used by SGPLOT.
