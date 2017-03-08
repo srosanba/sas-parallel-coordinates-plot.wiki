@@ -18,8 +18,8 @@ Parameter | Description
 --- | ---
 `data=` | Input dataset.<br>Required.
 `var=` | Space-separated list of variables to plot.<br>Required.
-`group=` | Grouping variable.<br>Optional.
-`axistype=` | Type of yaxis to create.<br>Optional.<br>Valid values: `percentiles|datavalues`.
+`group=` | A grouping variable.<br>Optional.<br>If no grouping variable is specified, all lines will be the same color.
+`axistype=` | Type of yaxis to create.<br>Optional.<br>Valid values: `percentiles|datavalues`.<br>Default: `percentiles`.
 `sgplotout=` | Full file path in which to save SGPLOT code.<br>E.g., `sgplotout=C:/temp/myparallel.sas`.
 
 ## Macro Behavior
