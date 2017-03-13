@@ -12,6 +12,12 @@ There is no built-in statement for producing a parallel coordinates plot in SAS.
 
 ![parallel percentiles](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/iris_by_percentiles.png)
 
+## Version Requirements
+
+**Short version**: You need 9.4m2 or higher to run this macro.
+
+**Long version**: This macro uses features from 9.4m0 (`text` statement and `noborder` option) and 9.4m2 (`series` option `grouplc=` and `keylegend` option `type=linecolor`). The `text` statement is used when `axistype=datavalues` is specified. The `grouplc=` and `type=linecolor` options are used when `group=` is specified. Those running versions prior to 9.4 could possibly rewrite these sections of the macro to be compatible with earlier SAS versions, though it would get a bit messy.
+
 ## Macro Parameters
 
 Parameter | Description
