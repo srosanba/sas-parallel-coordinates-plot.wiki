@@ -96,7 +96,7 @@ run;
    );
 ```
 
-![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/cars_by_datavalues.png)
+![parallel datavalues](https://github.com/srosanba/sas-parallelcoordinatesplot/blob/master/img/lots_of_variables.png)
 
 Note: In the above example a `label` statement was used prior to the macro call to add labels to variables that did not have them in the source data. This labeling step is optional. If a variable does not have a label the tick value will default to the variable name. 
 
